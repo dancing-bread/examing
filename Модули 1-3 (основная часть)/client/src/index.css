@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Oswald';
+  src: url('/fonts/Oswald-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Oswald';
+  src: url('/fonts/Oswald-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@layer base {
+  body {
+    @apply antialiased font-oswald text-base;
+    background-color: theme('colors.banquet.cream');
+    color: theme('colors.banquet.ink');
+  }
+
+  h1 {
+    @apply text-[36px] font-bold tracking-tight;
+    color: theme('colors.banquet.red');
+  }
+
+  h2 {
+    @apply text-2xl font-semibold;
+    color: theme('colors.banquet.gold');
+  }
+
+  h3 {
+    @apply text-lg font-medium;
+    color: theme('colors.banquet.green');
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2.5 border border-transparent text-base font-medium rounded-xl shadow-soft transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn text-white;
+    background-color: theme('colors.banquet.red');
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: theme('colors.primary.700');
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-primary:focus {
+    --tw-ring-color: theme('colors.banquet.red');
+  }
+  
+  .btn-secondary {
+    @apply btn border;
+    color: theme('colors.banquet.ink');
+    background-color: theme('colors.banquet.peach');
+    border-color: theme('colors.banquet.gold');
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: theme('colors.banquet.gold');
+    color: white;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  
+  .input {
+    @apply block w-full px-3 py-2.5 rounded-xl shadow-sm text-base bg-white focus:outline-none focus:ring-2;
+    border: 1px solid theme('colors.banquet.peach');
+    color: theme('colors.banquet.ink');
+  }
+
+  .input::placeholder {
+    color: theme('colors.banquet.muted');
+  }
+
+  .input:focus {
+    border-color: theme('colors.banquet.gold');
+    --tw-ring-color: rgb(166 124 82 / 0.35);
+  }
+  
+  .input-error {
+    border-color: theme('colors.banquet.red');
+    color: theme('colors.banquet.red');
+  }
+
+  .input-error:focus {
+    border-color: theme('colors.banquet.red');
+    --tw-ring-color: rgb(139 58 74 / 0.3);
+  }
+  
+  .label {
+    @apply block text-sm font-medium mb-1;
+    color: theme('colors.banquet.green');
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl p-6 transition-transform duration-200;
+    box-shadow: theme('boxShadow.card');
+    border: 1px solid theme('colors.banquet.peach');
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-2px);
+  }
+  
+  .animate-in {
+    animation: fade-in 0.35s ease-out;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.45s ease-out both;
+  }
+
+  .app-shell {
+    max-width: 390px;
+    min-height: 844px;
+    margin: 0 auto;
+  }
+
+  .link-accent {
+    @apply font-medium underline-offset-2 hover:underline;
+    color: theme('colors.banquet.red');
+  }
+
+  .link-accent:hover {
+    color: theme('colors.primary.700');
+  }
+
+  .text-secondary {
+    @apply text-xs;
+    color: theme('colors.banquet.muted');
+  }
+
+  .nav-tab {
+    @apply flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium transition-colors;
+  }
+
+  .nav-tab-active {
+    color: theme('colors.banquet.red');
+  }
+
+  .nav-tab-inactive {
+    color: theme('colors.banquet.muted');
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: theme('colors.banquet.gold');
+  border-radius: 9999px;
+}
